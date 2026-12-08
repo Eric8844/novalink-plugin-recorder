@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>录制</title>
+    <link rel="stylesheet" href="recorder.css" />
+  </head>
+  <body class="page">
+    <header class="page-head">
+      <span class="card-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h7l2 2.5h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />
+          <path d="M9.5 12.6v4l3.6-2z" />
+        </svg>
+      </span>
+      <div class="card-main">
+        <div class="page-title">
+          <span id="title">游戏录制</span>
+          <span class="dot hidden" id="dot"></span>
+        </div>
+        <div class="page-sub ellip" id="sub">正在问启动器…</div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn primary" id="toggle" disabled>开始录制</button>
+      </div>
+    </header>
+
+    <section class="group">
+      <div class="group-h">
+        <b>声音</b>
+        <small id="audio-hint"></small>
+      </div>
+      <div class="opt-group" id="audio">
+        <button type="button" class="opt-chip" data-audio="system">系统声音</button>
+        <button type="button" class="opt-chip" data-audio="mic">麦克风</button>
+        <button type="button" class="opt-chip" data-audio="none">不录声音</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-h"><b>帧率</b><small>越高越顺，也更吃显卡</small></div>
+      <div class="opt-group" id="fps">
+        <button type="button" class="opt-chip" data-fps="30">30</button>
+        <button type="button" class="opt-chip" data-fps="60">60</button>
+        <button type="button" class="opt-chip" data-fps="120">120</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-h"><b>码率</b><small id="bitrate-hint">越高画面越干净，文件也越大</small></div>
+      <div class="opt-group" id="bitrate">
+        <button type="button" class="opt-chip" data-bitrate="8000">8M</button>
+        <button type="button" class="opt-chip" data-bitrate="12000">12M</button>
+        <button type="button" class="opt-chip" data-bitrate="20000">20M</button>
+        <button type="button" class="opt-chip" data-bitrate="40000">40M</button>
+      </div>
+    </section>
+
+    <div class="note" id="where"></div>
+    <div class="note hidden" id="notice"></div>
+    <div class="note hidden" id="problem"></div>
+
+    <script src="lumen.js"></script>
+    <script src="page.js"></script>
+  </body>
+</html>

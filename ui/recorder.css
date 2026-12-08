@@ -1,0 +1,368 @@
+/*
+ * 录制插件的观感。插件页面在沙箱里，拿不到启动器的样式表，
+ * 所以这里自带一套：间距走 4/8 的倍数，圆角、字号、动效跟启动器对齐。
+ * 深浅色只切 data-theme 上的变量，页面里不出现第二种写法。
+ */
+
+:root {
+  --accent: #2f7fd1;
+  --bg: transparent;
+  --ink: #2a2f36;
+  --ink-2: #5a636e;
+  --ink-3: #8b949f;
+  --line: rgba(24, 32, 44, 0.12);
+  --card: rgba(255, 255, 255, 0.72);
+  --card-hover: rgba(255, 255, 255, 0.94);
+  --chip: rgba(24, 32, 44, 0.05);
+  --ok: #2c9c62;
+  --warn: #b7791f;
+  --bad: #d64545;
+  --radius: 12px;
+  --radius-sm: 9px;
+  --ease: cubic-bezier(0.22, 1.1, 0.36, 1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #e9ecf1;
+  --ink-2: #a9b3c0;
+  --ink-3: #7b8592;
+  --line: rgba(255, 255, 255, 0.12);
+  --card: rgba(255, 255, 255, 0.05);
+  --card-hover: rgba(255, 255, 255, 0.09);
+  --chip: rgba(255, 255, 255, 0.07);
+  --ok: #4ec98a;
+  --warn: #e3b341;
+  --bad: #ef6b6b;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 13px/1.5 "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 14px 16px;
+}
+
+/* 卡片页给的高度是固定的，内容多了就自己滚，别把卡片撑破 */
+body.page {
+  height: 100%;
+  overflow: auto;
+  padding: 18px 20px 22px;
+}
+
+b {
+  font-weight: 600;
+}
+
+small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--chip);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 220ms var(--ease), transform 220ms var(--ease), color 220ms var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--card-hover);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn.danger {
+  background: rgba(214, 69, 69, 0.14);
+  color: var(--bad);
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: rgba(214, 69, 69, 0.22);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+/* ---------- 主页卡片 ---------- */
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+}
+
+.card-ic {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--chip);
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.card-row.live .card-ic {
+  background: rgba(214, 69, 69, 0.16);
+  color: var(--bad);
+}
+
+.card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.card-sub {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* 录制中的小红点，呼吸一下就知道它还在录 */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bad);
+  animation: breathe 1.9s var(--ease) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.82);
+  }
+}
+
+/* ---------- 录制页 ---------- */
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head .card-ic {
+  width: 42px;
+  height: 42px;
+}
+
+.page-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.page-sub {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.page-head .card-actions {
+  margin-left: auto;
+}
+
+.group {
+  margin-top: 16px;
+}
+
+.group-h {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.group-h b {
+  font-size: 13px;
+}
+
+.opt-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opt-chip {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink-2);
+  font-weight: 500;
+  transition: background 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.opt-chip:hover:not(:disabled) {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.opt-chip.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+.opt-chip.on:hover {
+  transform: translateY(-1px);
+}
+
+.note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.note.ok {
+  color: var(--ok);
+  background: rgba(44, 156, 98, 0.1);
+}
+
+.note.warn {
+  color: var(--warn);
+  background: rgba(183, 121, 31, 0.1);
+}
+
+.note.bad {
+  color: var(--bad);
+  background: rgba(214, 69, 69, 0.1);
+}
+
+.note .k {
+  font-weight: 600;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.kv .k {
+  color: var(--ink-3);
+}
+
+.ellip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skeleton {
+  color: transparent;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--chip), var(--card-hover), var(--chip));
+  background-size: 240% 100%;
+  animation: sweep 1.5s linear infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  .page-head {
+    flex-wrap: wrap;
+  }
+
+  .page-head .card-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+}

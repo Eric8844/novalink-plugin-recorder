@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>游戏录制</title>
+    <link rel="stylesheet" href="recorder.css" />
+  </head>
+  <body>
+    <div class="card-row" id="row">
+      <span class="card-ic" id="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h7l2 2.5h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />
+          <path d="M9.5 12.6v4l3.6-2z" />
+        </svg>
+      </span>
+      <div class="card-main">
+        <div class="card-title">
+          <b id="title">游戏录制</b>
+          <span class="dot hidden" id="dot"></span>
+        </div>
+        <div class="card-sub ellip" id="sub">正在问启动器…</div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn primary" id="toggle" disabled>开始录制</button>
+      </div>
+    </div>
+    <script src="lumen.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>
