@@ -1,12 +1,12 @@
 {
   "id": "eric8844.recorder",
   "name": "游戏录制",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "Eric8844",
-  "description": "认得游戏窗口，带声音把这一局录成 MP4。找不到窗口时退回整块屏幕，并在界面上说明。",
+  "description": "认得游戏窗口，带声音把这一局录成 MP4。编码器、声音、画质、存到哪里都在插件自己的页面里挑。",
   "entry": "ui/page.html",
   "minLauncher": "0.1.0",
-  "permissions": ["state.read", "toast"],
+  "permissions": ["state.read", "toast", "record.capture"],
   "ui": {
     "slots": [
       {

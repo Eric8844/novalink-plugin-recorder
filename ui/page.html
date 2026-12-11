@@ -28,6 +28,23 @@
 
     <section class="group">
       <div class="group-h">
+        <b>编码器</b>
+        <small id="encoder-hint">先试显卡，哪一种都编不出来才用 CPU</small>
+      </div>
+      <select id="encoder" class="sel" aria-label="编码器">
+        <option value="auto">自动（按显卡挑）</option>
+        <option value="h264_nvenc">NVIDIA 显卡 · H.264</option>
+        <option value="hevc_nvenc">NVIDIA 显卡 · HEVC</option>
+        <option value="h264_qsv">Intel 核显 · H.264</option>
+        <option value="hevc_qsv">Intel 核显 · HEVC</option>
+        <option value="h264_amf">AMD 显卡 · H.264</option>
+        <option value="hevc_amf">AMD 显卡 · HEVC</option>
+        <option value="libx264">只用 CPU 编码</option>
+      </select>
+    </section>
+
+    <section class="group">
+      <div class="group-h">
         <b>声音</b>
         <small id="audio-hint"></small>
       </div>
@@ -54,6 +71,14 @@
         <button type="button" class="opt-chip" data-bitrate="12000">12M</button>
         <button type="button" class="opt-chip" data-bitrate="20000">20M</button>
         <button type="button" class="opt-chip" data-bitrate="40000">40M</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-h"><b>存到哪儿</b><small>录完直接能播</small></div>
+      <div class="dir-row">
+        <span id="dir-path" class="ellip">「视频」文件夹</span>
+        <button type="button" class="btn" id="dir-pick">换一个文件夹</button>
       </div>
     </section>
 

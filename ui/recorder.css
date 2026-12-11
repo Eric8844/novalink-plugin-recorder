@@ -366,3 +366,33 @@ button:disabled {
     width: 100%;
   }
 }
+
+/* 编码器下拉与存放位置：插件自己画的设置，视觉跟启动器同一套 */
+.sel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1a1b1d);
+  font: inherit;
+  font-size: 13px;
+}
+.sel:disabled { opacity: 0.6; }
+
+.dir-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dir-row .ellip {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink-2, rgba(26, 27, 29, 0.66));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dir-row .btn { flex: none; }
